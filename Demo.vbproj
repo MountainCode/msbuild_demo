@@ -1,9 +1,12 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003"
     DefaultTargets="Build">
+  <PropertyGroup>
+    <AssemblyName>DemoProject</AssemblyName>
+  </PropertyGroup>
   <Target Name="Clean">
     <Message Text="TODO Clean here" />
   </Target>
   <Target Name="Build">
-    <Message Text="Using MSBuild!" />
+    <Message Text="Building $(AssemblyName)..." />
   </Target>
 </Project>
