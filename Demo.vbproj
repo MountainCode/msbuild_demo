@@ -19,19 +19,19 @@
     <Compile Include="PfMember.vb" />
   </ItemGroup>
   <ItemGroup>
-    <Delete Include="$(OutputPath)$(AssemblyName).dll" />
+    <BuildOutput Include="$(OutputPath)$(AssemblyName).dll" />
   </ItemGroup>
   <ItemGroup Condition="$(Configuration) == 'Debug'">
-    <Delete Include="$(OutputPath)$(AssemblyName).pdb" />
+    <BuildOutput Include="$(OutputPath)$(AssemblyName).pdb" />
   </ItemGroup>
   <Target Name="Clean">
     <!-- Don't need all of this <RemoveDir Directories="bin" />
          is good enough -->
     <Message Text="Cleaning generated files" />
-    <Delete Files="@(Delete)" />
+    <Delete Files="@(BuildOutput)" />
     <RemoveDir Directories="$(OutputPath);bin" />
   </Target>
-  <Target Name="Build">
+  <Target Name="Build" Inputs="@(Compile)" Outputs="@(BuildOutput)">
     <Message Text="Building $(AssemblyName)..." />
     <Message Text="Compiling @(Compile)" />
     <MakeDir Condition="!Exists('$(OutputPath)')"
