@@ -10,8 +10,13 @@
     <Compile Include="ProductFamily.vb" />
     <Compile Include="PfMember.vb" />
   </ItemGroup>
+  <ItemGroup>
+    <Delete Include="$(OutputPath)$(AssemblyName).dll" />
+  </ItemGroup>
   <Target Name="Clean">
-    <Message Text="TODO Clean here" />
+    <Message Text="Cleaning generated files" />
+    <Delete Files="@(Delete)" />
+    <RemoveDir Directories="$(OutputPath);bin" />
   </Target>
   <Target Name="Build">
     <Message Text="Building $(AssemblyName)..." />
