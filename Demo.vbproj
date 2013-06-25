@@ -3,8 +3,16 @@
     DefaultTargets="Build">
   <PropertyGroup>
     <AssemblyName>DemoProject</AssemblyName>
-    <Configuration>Debug</Configuration>
+    <Configuration Condition="$(Configuration) == ''">Debug</Configuration>
     <OutputPath>bin\$(Configuration)\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="$(Configuration) == 'Debug'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="$(Configuration) == 'Release'">
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType />
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="ProductFamily.vb" />
@@ -12,9 +20,13 @@
   </ItemGroup>
   <ItemGroup>
     <Delete Include="$(OutputPath)$(AssemblyName).dll" />
+  </ItemGroup>
+  <ItemGroup Condition="$(Configuration) == 'Debug'">
     <Delete Include="$(OutputPath)$(AssemblyName).pdb" />
   </ItemGroup>
   <Target Name="Clean">
+    <!-- Don't need all of this <RemoveDir Directories="bin" />
+         is good enough -->
     <Message Text="Cleaning generated files" />
     <Delete Files="@(Delete)" />
     <RemoveDir Directories="$(OutputPath);bin" />
@@ -27,7 +39,7 @@
     <Vbc Sources="@(Compile)"
       TargetType="Library"
       OutputAssembly="$(OutputPath)$(AssemblyName).dll"
-      EmitDebugInformation="true"
-      DebugType="pdbonly" />
+      EmitDebugInformation="$(DebugSymbols)"
+      DebugType="$(DebugType)" />
   </Target>
 </Project>
