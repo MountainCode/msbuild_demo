@@ -3,6 +3,8 @@
     DefaultTargets="Build">
   <PropertyGroup>
     <AssemblyName>DemoProject</AssemblyName>
+    <Configuration>Debug</Configuration>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="ProductFamily.vb" />
@@ -14,6 +16,10 @@
   <Target Name="Build">
     <Message Text="Building $(AssemblyName)..." />
     <Message Text="Compiling @(Compile)" />
-    <Vbc Sources="@(Compile)" TargetType="Library" />
+    <MakeDir Condition="!Exists('$(OutputPath)')"
+      Directories="$(OutputPath)" />
+    <Vbc Sources="@(Compile)"
+      TargetType="Library"
+      OutputAssembly="$(OutputPath)$(AssemblyName).dll" />
   </Target>
 </Project>
