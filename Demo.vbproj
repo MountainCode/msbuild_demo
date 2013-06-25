@@ -3,10 +3,15 @@
   <PropertyGroup>
     <AssemblyName>DemoProject</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ProductFamily.vb" />
+    <Compile Include="PfMember.vb" />
+  </ItemGroup>
   <Target Name="Clean">
     <Message Text="TODO Clean here" />
   </Target>
   <Target Name="Build">
     <Message Text="Building $(AssemblyName)..." />
+    <Message Text="Compiling @(Compile)" />
   </Target>
 </Project>
