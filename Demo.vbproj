@@ -1,4 +1,5 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003"
+    ToolsVersion="4.0"
     DefaultTargets="Build">
   <PropertyGroup>
     <AssemblyName>DemoProject</AssemblyName>
@@ -13,5 +14,6 @@
   <Target Name="Build">
     <Message Text="Building $(AssemblyName)..." />
     <Message Text="Compiling @(Compile)" />
+    <Vbc Sources="@(Compile)" TargetType="Library" />
   </Target>
 </Project>
