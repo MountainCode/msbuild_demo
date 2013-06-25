@@ -42,4 +42,7 @@
       EmitDebugInformation="$(DebugSymbols)"
       DebugType="$(DebugType)" />
   </Target>
+  <Target Name="Rebuild" DependsOnTargets="Clean;Build">
+    <Message Text="Rebuild Complete" />
+  </Target>
 </Project>
